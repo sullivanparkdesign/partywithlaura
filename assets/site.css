@@ -1,0 +1,49 @@
+/* Shared site styles. Each page keeps its own design styles in its <head>. */
+@font-face{font-family:'Gaegu';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/gaegu-400.woff2) format('woff2')}
+@font-face{font-family:'Gaegu';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/gaegu-700.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-sans-3-400.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-600.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/source-sans-3-700.woff2) format('woff2')}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:'Source Sans 3','Source Sans Pro',system-ui,sans-serif;color:#066680}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #F7A3A3;outline-offset:3px}
+
+/* phone and tablet menu */
+.pw-mnav{position:absolute;top:100%;left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 24px 30px;background:#fff;box-shadow:0 30px 40px -28px rgba(6,60,80,.4)}
+.pw-mnav a{display:block;padding:12px 0;font-size:20px;font-weight:600;color:#066680;text-decoration:none}
+.pw-mnav a[aria-current]{background:#FDE3E1;border-radius:999px;padding:10px 18px;margin-left:-18px}
+.pw-mnav .pw-mnav-btn{display:inline-flex;align-items:center;min-height:52px;margin-top:14px;padding:0 28px;border-radius:30px 22px 28px 20px/22px 30px 20px 28px;background:#066680;color:#fff;font-size:17px}
+@media (min-width:1101px){.pw-mnav{display:none!important}}
+
+/* note shown after sending a form on the preview */
+.pw-form-note{margin:0;padding:14px 18px;border-radius:16px;background:#FEF5F4;font-size:16px;line-height:1.55;color:#066680}
+.pw-form-note a{font-weight:700;color:#066680}
+
+/* home page paintings on phones: two larger paintings instead of four tiny ones */
+@media (max-width:720px){
+  .pw-hero-frames{padding:0 7%!important}
+  .pw-hero-frames>figure:nth-child(2),.pw-hero-frames>figure:nth-child(4){display:none!important}
+  .pw-hero-frames>figure:nth-child(1){width:42%!important}
+  .pw-hero-frames>figure:nth-child(3){width:46%!important}
+}
+@media (max-width:720px){
+  .pw-about-frames{gap:6%!important}
+  .pw-about-frames>figure:nth-child(1){width:56%!important}
+  .pw-about-frames>figure:nth-child(2){width:38%!important}
+}
+
+/* buttons never break onto two lines; long text links wrap evenly */
+.pw-btn{white-space:nowrap}
+a.pw-a{text-wrap:balance}
+@media (max-width:600px){
+  .pw-formcard{padding:46px 22px 34px!important}
+  .pw-btn[style*="min-height"]{padding-left:26px!important;padding-right:26px!important}
+}
+/* centred intro text wraps into even lines */
+[style*="text-align: center"] p,p[style*="text-align: center"]{text-wrap:balance}
+/* gift card amounts sit in one even row on phones */
+@media (max-width:600px){
+  :has(> .pw-chip){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+  .pw-chip span{min-width:0!important;width:100%!important;box-sizing:border-box;padding:0!important;min-height:52px!important;font-size:18px!important}
+}
