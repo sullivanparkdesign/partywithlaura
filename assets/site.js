@@ -30,6 +30,8 @@
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       });
       if (focus) tabs[i].focus();
+      var row = tabs[i].parentElement;
+      if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: tabs[i].offsetLeft - row.offsetLeft - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { pick(i); });
@@ -42,6 +44,14 @@
         if (n !== null) { e.preventDefault(); pick(n, true); }
       });
     });
+  }
+
+  // a link such as booking.html?type=workshop picks the type of event
+  var typeSel = document.getElementById('bk-type');
+  var want = new URLSearchParams(location.search).get('type');
+  if (typeSel && want) {
+    var map = { birthday: "Children's Birthday Party", adult: 'Adult Paint Party', private: 'Private Art Class', group: 'Group Art Classes', camp: 'Summer Camp', workshop: 'Workshop', corporate: 'Corporate or Team Event' };
+    if (map[want]) typeSel.value = map[want];
   }
 
   // forms are not connected on the preview

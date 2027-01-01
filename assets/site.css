@@ -47,3 +47,48 @@ a.pw-a{text-wrap:balance}
   :has(> .pw-chip){display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
   .pw-chip span{min-width:0!important;width:100%!important;box-sizing:border-box;padding:0!important;min-height:52px!important;font-size:18px!important}
 }
+
+/* form controls: one dropdown arrow everywhere, tidy date and number boxes */
+select.pw-field,select.pw-field:hover,select.pw-field:focus{-webkit-appearance:none;appearance:none;padding-right:50px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23066680' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 20px center!important;background-size:16px!important}
+select.pw-field:invalid,select.pw-field option[value=""]{color:#3F7688}
+input.pw-field[type="date"]{-webkit-appearance:none;appearance:none;display:flex;align-items:center}
+input.pw-field::-webkit-date-and-time-value{text-align:left}
+input.pw-field[type="number"]{-moz-appearance:textfield}
+input.pw-field[type="number"]::-webkit-inner-spin-button,input.pw-field[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pw-field::placeholder{color:#3F7688;opacity:1}
+/* short card text wraps into even lines */
+.pw-4 p,.pw-3 p,.pw-hang p,figcaption{text-wrap:balance}
+
+/* comfortable tap targets for stand-alone text links on touch screens */
+@media (max-width:1100px){
+  a.pw-a:not(p a):not(h1 a):not(h2 a):not(h3 a):not(li a){min-height:44px;display:inline-flex;align-items:center}
+  footer .pw-foot>div:has(>a.pw-a){gap:0!important}
+  footer .pw-foot>div:has(>a.pw-a)>p{margin-bottom:6px!important}
+}
+footer p,summary,summary *{text-wrap:balance}
+/* phones: long headings use the full width; hero splatters step aside so they never sit on text */
+@media (max-width:720px){
+  .pw-long{text-wrap:pretty!important}
+}
+@media (max-width:1100px){
+  .pw-hero-splat{display:none!important}
+  .pw-foot{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* tablets: larger hero paintings */
+@media (min-width:721px) and (max-width:1100px){
+  .pw-hero-frames{padding:0 5%!important}
+  .pw-hero-frames>.pw-f1{width:21%!important}
+  .pw-hero-frames>.pw-f2{width:16.5%!important}
+  .pw-hero-frames>.pw-f3{width:23%!important}
+  .pw-hero-frames>.pw-f4{width:20%!important}
+}
+
+/* form pairs line their boxes up even when one label wraps */
+.pw-pair{align-items:end}
+@media (max-width:720px){
+  footer.pw-pad{padding-top:60px!important}
+  /* gallery albums: the tab row runs edge to edge and swipes sideways */
+  .pw-tabs{margin-left:-24px!important;margin-right:-24px!important;width:calc(100% + 48px)!important;box-sizing:border-box;padding-left:24px!important;padding-right:24px!important;scroll-snap-type:x proximity;scroll-padding:0 24px;scrollbar-width:none}
+  .pw-tabs::-webkit-scrollbar{display:none}
+  .pw-tab{scroll-snap-align:start}
+}
